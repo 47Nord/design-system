@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "design-system-dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["@web/dev-server", "--node-resolve", "--open", "--root-dir", "."],
+      "port": 8000
+    }
+  ]
+}

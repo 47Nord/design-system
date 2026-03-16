@@ -1,0 +1,31 @@
+{
+  "name": "@your-org/design-system",
+  "version": "0.1.0",
+  "description": "Figma → Production Code Design System Pipeline",
+  "type": "module",
+  "scripts": {
+    "tokens:fetch": "node tokens/figma-extractor.js",
+    "tokens:build": "node tokens/style-dictionary.config.js",
+    "tokens:sync": "npm run tokens:fetch && npm run tokens:build",
+    "generate": "node scripts/generate-component.js",
+    "sync": "node scripts/sync-figma.js",
+    "registry": "node scripts/component-registry.js",
+    "registry:search": "node scripts/component-registry.js --search",
+    "registry:list": "node scripts/component-registry.js --list",
+    "dev": "npx @web/dev-server --node-resolve --open --root-dir .",
+    "build": "tsc && npx tailwindcss -i ./src/input.css -o ./dist/styles.css",
+    "test": "npx @web/test-runner tests/**/*.test.js --node-resolve",
+    "lint": "npx eslint src/ --ext .ts"
+  },
+  "dependencies": {
+    "lit": "^3.1.0"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.0",
+    "style-dictionary": "^4.0.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.4.0",
+    "@web/dev-server": "^0.4.0",
+    "prettier": "^3.2.0"
+  }
+}
